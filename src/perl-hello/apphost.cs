@@ -1,5 +1,6 @@
-#:package CommunityToolkit.Aspire.Hosting.Perl@13.3.0
-#:sdk Aspire.AppHost.Sdk@13.4.0-preview.1.26264.14
+#:package Aspire.Hosting.AppHost@17.0.0
+#:package Aspire.Hosting.Dotnet@17.0.0
+#:package CommunityToolkit.Aspire.Hosting.Perl@17.0.0
 
 using Aspire.Hosting;
 

@@ -2,6 +2,7 @@
   "compileOnSave": false,
   "compilerOptions": {
     "outDir": "./dist/out-tsc",
+    "esModuleInterop": true,
     "strict": true,
     "noImplicitOverride": true,
     "noPropertyAccessFromIndexSignature": true,
@@ -13,11 +14,7 @@
     "experimentalDecorators": true,
     "moduleResolution": "bundler",
     "target": "ES2022",
-    "module": "ES2022",
-    "lib": [
-      "ES2022",
-      "DOM"
-    ]
+    "module": "ES2022"
   },
   "angularCompilerOptions": {
     "strictTemplates": true

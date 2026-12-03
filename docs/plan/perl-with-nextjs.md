@@ -20,7 +20,7 @@ src/perl-with-nextjs/
 ├── PerlNext.sln
 ├── PerlNext.AppHost/
 │   ├── AppHost.cs
-│   ├── PerlNext.AppHost.csproj   ← PackageReference to Aspire.Hosting.NodeJs
+│   ├── PerlNext.AppHost.csproj   ← PackageReference to Aspire.Hosting.JavaScript
 │   │                                and CommunityToolkit.Aspire.Hosting.Perl
 │   └── scripts/
 │       ├── apiService.pl         ← Mojolicious daemon

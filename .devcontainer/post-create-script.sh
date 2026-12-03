@@ -8,9 +8,11 @@ sudo apt-get update && \
     sudo rm -rf /var/lib/apt/lists/*
 
 echo "Installing Aspire CLI..."
-curl -sSL https://aspire.dev/install.sh | bash
+curl -sSL https://aspire.dev/install.sh | bash -s -- --version 17.0.0
+export PATH="$HOME/.aspire/bin:$PATH"
 
-echo "Updating Aspire to latest stable version..."
-
+dotnet --list-sdks
+aspire --version
+node --version
 
 echo "Done!"

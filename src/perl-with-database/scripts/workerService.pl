@@ -2,8 +2,30 @@ use strict;
 use warnings;
 
 use DBI;
-use OpenTelemetry::SDK;
+use OpenTelemetry::SDK ();
 use OpenTelemetry;
+
+if ($^O eq 'MSWin32') {
+    require OpenTelemetry::Exporter::OTLP::Traces;
+    require OpenTelemetry::SDK::Trace::Span::Processor::Simple;
+    require OpenTelemetry::SDK::Trace::TracerProvider;
+
+    OpenTelemetry::SDK->configure_propagators();
+
+    my $provider = OpenTelemetry::SDK::Trace::TracerProvider->new;
+    $provider->add_span_processor(
+        OpenTelemetry::SDK::Trace::Span::Processor::Simple->new(
+            exporter => OpenTelemetry::Exporter::OTLP::Traces->new(
+                protocol => 'http/json',
+            ),
+        ),
+    );
+
+    OpenTelemetry->tracer_provider = $provider;
+}
+else {
+    OpenTelemetry::SDK->import;
+}
 
 $| = 1; # autoflush stdout so prints appear in Aspire dashboard immediately
 

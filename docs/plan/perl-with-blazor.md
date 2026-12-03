@@ -43,12 +43,16 @@ var perlWorker = builder.AddPerlScript("perl-worker", "scripts", "reportWorker.p
     .WithLocalLib("local")
     .WithProjectDependencies();
 
-var apiService = builder.AddProject<Projects.PerlBlazor_ApiService>("apiservice")
+var apiService = builder.AddDotnetProject(
+    "apiservice",
+    "../PerlBlazor.ApiService/PerlBlazor.ApiService.csproj")
     .WithHttpHealthCheck("/health")
     .WithReference(perlWorker) // expose perl-worker env/endpoint info to the C# ApiService
     .WaitFor(perlWorker);
 
-builder.AddProject<Projects.PerlBlazor_Web>("webfrontend")
+builder.AddDotnetProject(
+    "webfrontend",
+    "../PerlBlazor.Web/PerlBlazor.Web.csproj")
     .WithExternalHttpEndpoints()
     .WithHttpHealthCheck("/health")
     .WithReference(apiService)
@@ -66,7 +70,7 @@ requires 'JSON::PP';
 
 ## Features demonstrated
 
-- Classic multi-project AppHost (`AddProject<T>`) alongside Perl
+- Classic multi-project AppHost (`AddDotnetProject`) alongside Perl
 - `AddPerlScript` in a multi-project solution
 - `WithCpanMinus` + `WithProjectDependencies`
 - `WithLocalLib`

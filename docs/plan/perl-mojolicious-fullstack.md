@@ -35,8 +35,9 @@ src/perl-mojolicious-fullstack/
 ## AppHost snippet
 
 ```csharp
-#:package CommunityToolkit.Aspire.Hosting.Perl@<pinned-preview>
-#:sdk Aspire.AppHost.Sdk@<pinned-preview>
+#:package Aspire.Hosting.AppHost@17.0.0
+#:package Aspire.Hosting.Dotnet@17.0.0
+#:package CommunityToolkit.Aspire.Hosting.Perl@17.0.0
 
 using Aspire.Hosting;
 
