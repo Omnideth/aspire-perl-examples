@@ -1,4 +1,3 @@
-import { CommonModule } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
 import { Component, inject, signal } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
@@ -14,7 +13,7 @@ type ApiInfo = {
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [CommonModule],
+  imports: [],
   template: `
     <main class="shell">
       <section class="hero">
@@ -26,31 +25,31 @@ type ApiInfo = {
         </p>
       </section>
 
-      <section class="panel" *ngIf="!error(); else failure">
-        <div class="badge">{{ info()?.framework }}</div>
-        <h2>{{ info()?.message }}</h2>
-        <dl>
-          <div>
-            <dt>Backend</dt>
-            <dd>{{ info()?.source }}</dd>
-          </div>
-          <div>
-            <dt>Port</dt>
-            <dd>{{ info()?.port }}</dd>
-          </div>
-          <div>
-            <dt>Timestamp</dt>
-            <dd>{{ info()?.timestamp }}</dd>
-          </div>
-        </dl>
-      </section>
-
-      <ng-template #failure>
+      @if (!error()) {
+        <section class="panel">
+          <div class="badge">{{ info()?.framework }}</div>
+          <h2>{{ info()?.message }}</h2>
+          <dl>
+            <div>
+              <dt>Backend</dt>
+              <dd>{{ info()?.source }}</dd>
+            </div>
+            <div>
+              <dt>Port</dt>
+              <dd>{{ info()?.port }}</dd>
+            </div>
+            <div>
+              <dt>Timestamp</dt>
+              <dd>{{ info()?.timestamp }}</dd>
+            </div>
+          </dl>
+        </section>
+      } @else {
         <section class="panel error">
           <h2>API unavailable</h2>
           <p>{{ error() }}</p>
         </section>
-      </ng-template>
+      }
     </main>
   `,
   styles: [`

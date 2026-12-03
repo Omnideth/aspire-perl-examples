@@ -6,6 +6,17 @@ The current repo includes runnable examples today, plus planning docs for additi
 
 I am not an expert in Perl, but I know most people haven't used it much at all.  I'm trying to put things together to help people visualize using it, so be nice.
 
+## Requirements
+
+- .NET 10 or 11 SDK
+- Aspire CLI 17.0
+- Node.js for the JavaScript frontend examples
+- Perl plus the sample-specific system dependencies
+
+The .NET projects target `net10.0`, so they build with either the .NET 10 or
+.NET 11 SDK. The provided dev container includes .NET 10 and 11 SDKs,
+Node.js 24, and Aspire CLI 17.0.
+
 ## Windows Support
 
 I try to maintain parity between windows and linux over time, but the perl ecosystem is largely linux first now, so the priority is Linux first.

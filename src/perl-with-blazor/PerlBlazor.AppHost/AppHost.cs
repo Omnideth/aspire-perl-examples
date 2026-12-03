@@ -7,7 +7,7 @@ var apiService = builder.AddPerlApi("apiservice", "../scripts", "weatherApi.pl")
     .WithLocalLib("local")
     .WithHttpHealthCheck("/health");
 
-builder.AddProject<Projects.PerlBlazor_Web>("webfrontend")
+builder.AddDotnetProject("webfrontend", "../PerlBlazor.Web/PerlBlazor.Web.csproj")
     .WithExternalHttpEndpoints()
     .WithHttpHealthCheck("/health")
     .WithReference(apiService)

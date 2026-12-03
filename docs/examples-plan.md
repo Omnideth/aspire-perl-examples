@@ -13,10 +13,10 @@ snippets, expected directory layout, cpanfiles, and any known blockers.
 1. Exercise every public surface of the Perl integration at least once across
    the sample set.
 2. Show **both** AppHost authoring styles:
-   - **File-based** single-file `apphost.cs` (`#:package` / `#:sdk` directives) for
+   - **File-based** single-file `apphost.cs` (`#:package` directives) for
      small, focused demos.
    - **Classic** multi-project `*.AppHost.csproj` for larger, multi-frontend
-     demos where project references and `AddProject<T>` are natural.
+     demos using `Aspire.Hosting.Dotnet` and `AddDotnetProject`.
 3. Pair Perl with a variety of frontends (Blazor, Vite/React, Next.js, Angular,
    Mojolicious server-rendered) to make the point that Perl is just another
    first-class resource in an Aspire graph.
@@ -89,9 +89,8 @@ detailed guide.
 
 ## Conventions used in every example
 
-- AppHost references `CommunityToolkit.Aspire.Hosting.Perl` at the current
-  preview version pinned in [aspire.config.json](../aspire.config.json) or the
-  classic `.csproj`.
+- AppHost references `CommunityToolkit.Aspire.Hosting.Perl` 17.0 in the
+  file-based package directives or classic `.csproj`.
 - Perl resources set `WithLocalLib("local")` so installs never touch system
   Perl, except where the example is specifically demonstrating a non-local
   install.
